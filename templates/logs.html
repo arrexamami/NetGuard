@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Monitoring logs{% endblock %}
+{% block breadcrumb %}Monitoring logs{% endblock %}
+{% block content %}
+<section class="page-wrap">
+  <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> EVENT HISTORY</div><h1>Monitoring logs</h1><p class="page-subtitle">Connectivity changes, interface events, alerts, and errors.</p></div><button class="button button-quiet" id="reloadLogs"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+  <div class="filter-bar panel">
+    <label class="search-field"><i class="fa-solid fa-magnifying-glass"></i><input id="logSearch" type="search" maxlength="100" placeholder="Search events…"></label>
+    <label class="select-field"><span>Category</span><select id="logCategory"><option value="">All categories</option><option value="application">Application</option><option value="connectivity">Connectivity</option><option value="interface">Interface</option><option value="monitoring">Monitoring</option><option value="alert">Alerts</option></select></label>
+    <span class="sort-note"><i class="fa-solid fa-arrow-down-short-wide"></i> Newest first</span>
+  </div>
+  <div class="log-table-wrap panel"><table class="log-table"><thead><tr><th>TIME</th><th>LEVEL</th><th>CATEGORY</th><th>EVENT</th></tr></thead><tbody id="logRows"><tr><td colspan="4" class="loading-cell">Loading logs…</td></tr></tbody></table><div class="table-footer" id="logFooter">—</div></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/logs.js') }}" defer></script>{% endblock %}

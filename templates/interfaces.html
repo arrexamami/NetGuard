@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Interfaces{% endblock %}
+{% block breadcrumb %}Interfaces{% endblock %}
+{% block content %}
+<section class="page-wrap">
+  <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> LOCAL DEVICE</div><h1>Network interfaces</h1><p class="page-subtitle">Addresses and counters reported by this machine.</p></div><button class="button button-quiet" id="reloadInterfaces"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+  <div class="interface-summary"><div class="summary-tile panel"><span class="summary-icon cyan"><i class="fa-solid fa-ethernet"></i></span><span><small>DETECTED INTERFACES</small><strong id="interfaceCount">—</strong></span></div><div class="summary-tile panel"><span class="summary-icon green"><i class="fa-solid fa-link"></i></span><span><small>ACTIVE INTERFACES</small><strong id="activeCount">—</strong></span></div><div class="summary-tile panel"><span class="summary-icon blue"><i class="fa-solid fa-circle-nodes"></i></span><span><small>DATA RECEIVED</small><strong id="totalReceived">—</strong></span></div><div class="summary-tile panel"><span class="summary-icon violet"><i class="fa-solid fa-arrow-up-right-from-square"></i></span><span><small>DATA SENT</small><strong id="totalSent">—</strong></span></div></div>
+  <div class="section-heading"><div><h2>Interface inventory</h2><p>Private host details are not sent to any remote service.</p></div></div>
+  <div id="interfaceList" class="interface-list"><div class="loading-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading local interfaces…</div></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/interfaces.js') }}" defer></script>{% endblock %}

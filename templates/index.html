@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>{% endblock %}
+{% block content %}
+<section class="page-wrap" id="dashboardPage">
+  <div class="page-heading">
+    <div><div class="eyebrow"><span class="eyebrow-dot"></span> NETWORK OPERATIONS CENTER</div><h1>Overview</h1><p class="page-subtitle">A live view of your network and system health.</p></div>
+    <div class="heading-actions"><span class="updated-label">LAST UPDATE <strong id="lastUpdated">Waiting for sample</strong></span><button class="button button-quiet" id="refreshNow"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+  </div>
+
+  <div class="hero-status panel">
+    <div class="hero-main">
+      <div class="hero-icon" id="connectionIcon"><i class="fa-solid fa-satellite-dish"></i></div>
+      <div><div class="eyebrow">INTERNET CONNECTION</div><h2 id="connectionTitle">Checking connection…</h2><p id="connectionDetail">Testing the configured connectivity endpoint</p></div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><span>LATENCY</span><strong id="heroLatency">—</strong><small>Response time</small></div>
+    <div class="hero-stat"><span>LAST SUCCESSFUL CHECK</span><strong class="hero-small" id="lastSuccess">—</strong><small>Connectivity probe</small></div>
+    <div class="hero-badge" id="connectionBadge"><span class="status-pulse"></span> MONITORING</div>
+  </div>
+
+  <div class="metric-grid">
+    <article class="metric-card panel"><div class="metric-top"><span class="metric-icon cyan"><i class="fa-solid fa-arrow-down-long"></i></span><span class="metric-label">DOWNLOAD</span><span class="metric-menu"><i class="fa-solid fa-chart-line"></i></span></div><div class="metric-value" id="downloadSpeed">—</div><div class="metric-foot"><span>Current throughput</span><span class="metric-unit">Mbps</span></div></article>
+    <article class="metric-card panel"><div class="metric-top"><span class="metric-icon blue"><i class="fa-solid fa-arrow-up-long"></i></span><span class="metric-label">UPLOAD</span><span class="metric-menu"><i class="fa-solid fa-chart-line"></i></span></div><div class="metric-value" id="uploadSpeed">—</div><div class="metric-foot"><span>Current throughput</span><span class="metric-unit">Mbps</span></div></article>
+    <article class="metric-card panel"><div class="metric-top"><span class="metric-icon violet"><i class="fa-solid fa-wave-square"></i></span><span class="metric-label">NETWORK LATENCY</span><span class="metric-menu"><i class="fa-solid fa-signal"></i></span></div><div class="metric-value" id="latencyValue">—</div><div class="metric-foot"><span>Endpoint response</span><span class="metric-unit">ms</span></div></article>
+    <article class="metric-card panel"><div class="metric-top"><span class="metric-icon amber"><i class="fa-solid fa-boxes-stacked"></i></span><span class="metric-label">PACKET STATISTICS</span><span class="metric-menu"><i class="fa-solid fa-ellipsis"></i></span></div><div class="packet-values"><span><strong id="packetsRecv">—</strong><small>RECEIVED</small></span><span class="packet-divider"></span><span><strong id="packetsSent">—</strong><small>SENT</small></span></div><div class="metric-foot"><span>Since system boot</span><span class="metric-unit">packets</span></div></article>
+    <article class="metric-card panel"><div class="metric-top"><span class="metric-icon green"><i class="fa-solid fa-microchip"></i></span><span class="metric-label">CPU USAGE</span><span class="metric-menu"><i class="fa-solid fa-gauge-high"></i></span></div><div class="metric-value" id="cpuValue">—</div><div class="meter"><span id="cpuMeter"></span></div><div class="metric-foot"><span>Processor utilization</span><span class="metric-unit">%</span></div></article>
+    <article class="metric-card panel"><div class="metric-top"><span class="metric-icon cyan"><i class="fa-solid fa-memory"></i></span><span class="metric-label">RAM USAGE</span><span class="metric-menu"><i class="fa-solid fa-chart-pie"></i></span></div><div class="metric-value" id="ramValue">—</div><div class="meter"><span id="ramMeter"></span></div><div class="metric-foot"><span id="ramAvailable">Available —</span><span class="metric-unit">%</span></div></article>
+    <article class="metric-card panel"><div class="metric-top"><span class="metric-icon blue"><i class="fa-solid fa-hard-drive"></i></span><span class="metric-label">DISK USAGE</span><span class="metric-menu"><i class="fa-solid fa-database"></i></span></div><div class="metric-value" id="diskValue">—</div><div class="meter"><span id="diskMeter"></span></div><div class="metric-foot"><span id="diskFree">Free —</span><span class="metric-unit">%</span></div></article>
+    <article class="metric-card panel"><div class="metric-top"><span class="metric-icon violet"><i class="fa-regular fa-clock"></i></span><span class="metric-label">SYSTEM UPTIME</span><span class="metric-menu"><i class="fa-solid fa-arrow-trend-up"></i></span></div><div class="metric-value uptime-value" id="uptimeValue">—</div><div class="metric-foot"><span>Since last boot</span><span class="metric-unit">days / hrs</span></div></article>
+  </div>
+
+  <div class="section-heading"><div><h2>Traffic analytics</h2><p>Live interface counters · rolling history</p></div><button class="button button-quiet button-small" id="clearHistory"><i class="fa-regular fa-trash-can"></i> Clear history</button></div>
+  <div class="chart-grid">
+    <article class="chart-card panel"><div class="chart-heading"><div><h3>Network throughput</h3><span>Download & upload · Mbps</span></div><span class="chart-live"><i></i> LIVE</span></div><div class="chart-canvas"><canvas id="trafficChart" aria-label="Network throughput chart"></canvas></div></article>
+    <article class="chart-card panel"><div class="chart-heading"><div><h3>Connection latency</h3><span>Connectivity probe · milliseconds</span></div><span class="chart-icon"><i class="fa-solid fa-wave-square"></i></span></div><div class="chart-canvas"><canvas id="latencyChart" aria-label="Network latency chart"></canvas></div></article>
+  </div>
+  <div class="chart-grid lower-charts">
+    <article class="chart-card panel"><div class="chart-heading"><div><h3>CPU utilization</h3><span>Processor load · percent</span></div></div><div class="chart-canvas short"><canvas id="cpuChart" aria-label="CPU utilization chart"></canvas></div></article>
+    <article class="chart-card panel"><div class="chart-heading"><div><h3>Memory utilization</h3><span>RAM usage · percent</span></div></div><div class="chart-canvas short"><canvas id="ramChart" aria-label="Memory utilization chart"></canvas></div></article>
+  </div>
+  <div class="section-heading alert-heading"><div><h2>Active alerts <span class="count-pill" id="alertCount">0</span></h2><p>Notices are deduplicated until the condition clears.</p></div></div>
+  <div class="alerts-list panel" id="alertsList"><div class="empty-state"><i class="fa-solid fa-shield-check"></i><span>No active alerts</span></div></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}

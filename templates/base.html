@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09111f">
+  <title>{% block title %}NetGuard{% endblock %} · NetGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark"><i class="fa-solid fa-shield-halved"></i></span>
+        <span><strong>NETGUARD</strong><small>NETWORK INTELLIGENCE</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}"><i class="fa-solid fa-grid-2"></i><span>Overview</span></a>
+        <a href="/interfaces" class="{% if request.path == '/interfaces' %}active{% endif %}"><i class="fa-solid fa-ethernet"></i><span>Interfaces</span></a>
+        <a href="/logs" class="{% if request.path == '/logs' %}active{% endif %}"><i class="fa-solid fa-list-check"></i><span>Monitoring logs</span></a>
+      </nav>
+      <div class="nav-label nav-label-lower">PREFERENCES</div>
+      <nav class="main-nav" aria-label="Preferences">
+        <a href="/settings" class="{% if request.path == '/settings' %}active{% endif %}"><i class="fa-solid fa-sliders"></i><span>Settings</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-status">
+        <span class="status-pulse"></span>
+        <span><strong>LOCAL MONITORING</strong><small>Your device · Private</small></span>
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <div class="sidebar-footer">NETGUARD <span>v1.0.0</span></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i class="fa-solid fa-chevron-right"></i><strong>{% block breadcrumb %}Overview{% endblock %}</strong></div>
+        <div class="topbar-right">
+          <div class="live-indicator"><span class="status-pulse"></span><span id="globalStatus">CONNECTING</span></div>
+          <span class="topbar-divider"></span>
+          <span class="clock" id="localClock">--:--:--</span>
+        </div>
+      </header>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script>
+    (() => {
+      const saved = localStorage.getItem('netguard-theme');
+      if (saved) document.documentElement.dataset.theme = saved;
+      document.getElementById('menuToggle')?.addEventListener('click', () =>
+        document.getElementById('sidebar').classList.toggle('open'));
+      const clock = document.getElementById('localClock');
+      const tick = () => { if (clock) clock.textContent = new Date().toLocaleTimeString(); };
+      tick(); setInterval(tick, 1000);
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

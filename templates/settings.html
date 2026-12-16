@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block breadcrumb %}Settings{% endblock %}
+{% block content %}
+<section class="page-wrap">
+  <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> PERSONALIZE MONITORING</div><h1>Settings</h1><p class="page-subtitle">Adjust sampling, alert thresholds, and dashboard appearance.</p></div></div>
+  <form id="settingsForm" class="settings-layout">
+    <div class="settings-column">
+      <article class="settings-card panel"><div class="settings-card-title"><span class="settings-icon cyan"><i class="fa-solid fa-arrows-rotate"></i></span><div><h2>Monitoring</h2><p>Control how often the dashboard collects a sample.</p></div></div>
+        <label class="setting-row"><span><strong>Refresh interval</strong><small>Dashboard sample frequency</small></span><span class="input-with-unit"><input name="refresh_interval" type="number" min="2" max="5" required><em>seconds</em></span></label>
+        <label class="setting-row"><span><strong>Chart history</strong><small>Rolling time window shown in charts</small></span><span class="input-with-unit"><input name="history_duration" type="number" min="1" max="60" required><em>minutes</em></span></label>
+      </article>
+      <article class="settings-card panel"><div class="settings-card-title"><span class="settings-icon amber"><i class="fa-solid fa-bell"></i></span><div><h2>Alert thresholds</h2><p>Receive an in-app notice when a limit is crossed.</p></div></div>
+        <label class="setting-row"><span><strong>Latency warning</strong><small>Maximum acceptable probe response time</small></span><span class="input-with-unit"><input name="latency_threshold" type="number" min="10" max="2000" required><em>ms</em></span></label>
+        <label class="setting-row"><span><strong>CPU warning</strong><small>Processor utilization trigger</small></span><span class="input-with-unit"><input name="cpu_threshold" type="number" min="1" max="100" required><em>%</em></span></label>
+        <label class="setting-row"><span><strong>RAM warning</strong><small>Memory utilization trigger</small></span><span class="input-with-unit"><input name="ram_threshold" type="number" min="1" max="100" required><em>%</em></span></label>
+      </article>
+    </div>
+    <div class="settings-column">
+      <article class="settings-card panel"><div class="settings-card-title"><span class="settings-icon violet"><i class="fa-solid fa-palette"></i></span><div><h2>Appearance</h2><p>Choose the dashboard color theme.</p></div></div>
+        <div class="theme-options"><label class="theme-choice"><input type="radio" name="theme" value="dark"><span class="theme-preview theme-dark"><i class="fa-solid fa-moon"></i></span><strong>Dark</strong></label><label class="theme-choice"><input type="radio" name="theme" value="light"><span class="theme-preview theme-light"><i class="fa-solid fa-sun"></i></span><strong>Light</strong></label></div>
+      </article>
+      <article class="settings-card panel privacy-card"><div class="privacy-lock"><i class="fa-solid fa-shield-halved"></i></div><h2>Local by design</h2><p>NetGuard reads statistics from this machine. Connectivity checks contact only the configured endpoint and never scan your network.</p><div class="privacy-line"><i class="fa-solid fa-lock"></i> No account · No telemetry · No external network scanning</div></article>
+      <div class="settings-actions"><span id="settingsMessage" role="status"></span><button class="button button-primary" type="submit"><i class="fa-solid fa-check"></i> Save settings</button></div>
+    </div>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}" defer></script>{% endblock %}
